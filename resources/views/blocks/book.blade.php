@@ -1,5 +1,7 @@
 @php
 	$title       = $attributes['title'] ?? '';
+	// H1 when the block opens the page (Contact Us), the usual H2 anywhere else.
+	$titleTag    = overchain_blocks_title_tag( $attributes );
 	// Empty = the design's default `pbs2`; `none` drops it (FM London's book.html,
 	// a page that holds only the form).
 	$topSpacing  = ( $attributes['topSpacing'] ?? '' ) ?: 'pbs2';
@@ -19,7 +21,7 @@
 			<div class="book__body section-body{{ overchain_blocks_fade_class( $attributes ) }}">
 				@if ( ! empty( $title ) )
 					<div class="heading aic">
-						<h2 class="tl2 anim-txt">{!! wp_kses_post( $title ) !!}</h2>
+						<{{ $titleTag }} class="tl2 anim-txt">{!! wp_kses_post( $title ) !!}</{{ $titleTag }}>
 					</div>
 				@endif
 

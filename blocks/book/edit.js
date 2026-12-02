@@ -5,10 +5,11 @@ import {
   InspectorControls,
 } from "@wordpress/block-editor";
 import { PanelBody, TextControl, TextareaControl } from "@wordpress/components";
+import { useSelect } from "@wordpress/data";
 
 import SectionSettingsControls from "../../components/SectionSettingsControls";
 
-export default function Edit({ attributes, setAttributes }) {
+export default function Edit({ attributes, setAttributes, clientId }) {
   const { title, iframeUrl, code = "", topSpacing } = attributes;
 
   // A short, readable hint of what the block will show: the pasted code's iframe /
@@ -18,6 +19,15 @@ export default function Edit({ attributes, setAttributes }) {
   // Empty = the design's default `pbs2`; "No padding" fits a page that holds only
   // the form (FM London's book.html).
   const spacing = topSpacing || "pbs2";
+
+  // H1 when the block opens the page, like the front (overchain_blocks_title_tag()).
+  const isFirst = useSelect(
+    (select) => {
+      const { getBlockRootClientId, getBlockIndex } = select("core/block-editor");
+      return !getBlockRootClientId(clientId) && getBlockIndex(clientId) === 0;
+    },
+    [clientId],
+  );
 
   const blockProps = useBlockProps({
     style: {
@@ -66,7 +76,7 @@ export default function Edit({ attributes, setAttributes }) {
               <div className="book__body section-body">
                 <div className="heading aic">
                   <RichText
-                    tagName="h2"
+                    tagName={isFirst ? "h1" : "h2"}
                     className="tl2"
                     placeholder={__("Section title", "overchain-blocks")}
                     value={title}

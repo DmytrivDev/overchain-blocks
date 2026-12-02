@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Overchain Blocks
  * Description: Custom Gutenberg blocks for Overchain sites.
- * Version:     1.2.4
+ * Version:     1.2.5
  * Author:      DmytrivDev
  * Author URI:  https://github.com/DmytrivDev
  * GitHub Plugin URI: DmytrivDev/overchain-blocks
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'OVERCHAIN_BLOCKS_VERSION', '1.2.4' );
+define( 'OVERCHAIN_BLOCKS_VERSION', '1.2.5' );
 define( 'OVERCHAIN_BLOCKS_FILE', __FILE__ );
 define( 'OVERCHAIN_BLOCKS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'OVERCHAIN_BLOCKS_URL', plugin_dir_url( __FILE__ ) );
@@ -401,6 +401,69 @@ function overchain_blocks_mark_before_white_siblings( array &$blocks ) {
 
 		$previous = $index;
 	}
+}
+
+/**
+ * Flag the page's first block, for blocks whose title becomes the page's H1 there.
+ *
+ * Booking Form is the whole of a page like Contact Us, so its title is the page
+ * heading when it opens the page — and an ordinary section title (H2) anywhere else.
+ * Same parse → mark → serialize pass as overchain_blocks_mark_before_white(): the
+ * internal `overchainFirstBlock` attribute is in no block.json and never reaches
+ * saved content. Read it with overchain_blocks_title_tag().
+ *
+ * Only top-level blocks count, and only when nothing renders above them: a freeform
+ * chunk with real HTML in it comes first, whitespace between blocks does not.
+ *
+ * @param string $content Post content.
+ * @return string
+ */
+function overchain_blocks_mark_first_block( $content ) {
+	$names = array( 'overchain/book' );
+
+	if ( ! is_string( $content ) ) {
+		return $content;
+	}
+
+	$has_one = false;
+	foreach ( $names as $name ) {
+		$has_one = $has_one || has_block( $name, $content );
+	}
+	if ( ! $has_one ) {
+		return $content;
+	}
+
+	$blocks = parse_blocks( $content );
+
+	foreach ( array_keys( $blocks ) as $index ) {
+		if ( empty( $blocks[ $index ]['blockName'] ) ) {
+			if ( '' === trim( (string) ( $blocks[ $index ]['innerHTML'] ?? '' ) ) ) {
+				continue;
+			}
+
+			return $content;
+		}
+
+		if ( ! in_array( $blocks[ $index ]['blockName'], $names, true ) ) {
+			return $content;
+		}
+
+		$blocks[ $index ]['attrs']['overchainFirstBlock'] = true;
+		break;
+	}
+
+	return serialize_blocks( $blocks );
+}
+add_filter( 'the_content', 'overchain_blocks_mark_first_block', 8 );
+
+/**
+ * `h1` for a block overchain_blocks_mark_first_block() flagged, else `h2`.
+ *
+ * @param array $attributes Block attributes.
+ * @return string
+ */
+function overchain_blocks_title_tag( array $attributes ): string {
+	return empty( $attributes['overchainFirstBlock'] ) ? 'h2' : 'h1';
 }
 
 /**
