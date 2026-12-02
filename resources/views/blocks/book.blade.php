@@ -26,12 +26,11 @@
 				@if ( '' !== $code )
 					{!! $code !!}
 				@elseif ( ! empty( $iframeUrl ) )
-					{{-- Inline style from the design's book.html, minus its min-height: the iframe keeps
-					     no fixed minimum height (owner's call, 2026-12-02; also removed from styles.scss). --}}
+					{{-- The inline size is the design's own (book.html), not an attribute. --}}
 					<iframe
 						src="{!! $iframeUrl !!}"
 						title="{{ esc_attr( $iframeTitle ) }}"
-						style="width: 100%; border: 0; display: block"
+						style="width: 100%; min-height: 940px; border: 0; display: block"
 						loading="lazy"
 					></iframe>
 				@endif
