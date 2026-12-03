@@ -1,0 +1,29 @@
+{
+  "name": "overchain/contacts",
+  "attributes": {
+    "title": {
+      "translate": "rich"
+    },
+    "emailLabel": {
+      "translate": "string"
+    },
+    "email": {
+      "translate": "ignore"
+    },
+    "addressLabel": {
+      "translate": "string"
+    },
+    "address": {
+      "translate": "string"
+    },
+    "socialsLabel": {
+      "translate": "string"
+    },
+    "showSocials": {
+      "translate": "ignore"
+    },
+    "disableWhiteFade": {
+      "translate": "ignore"
+    }
+  }
+}

@@ -1,0 +1,103 @@
+<?php 
+	$title = $attributes['title'] ?? '';
+	// H1 when the block opens the page (Contacts), the usual H2 anywhere else — same
+	// `tl1` look either way.
+	$titleTag = overchain_blocks_title_tag( $attributes );
+
+	// Plain text only: the values are also what the visitor's clipboard receives.
+	$plain = function ( $key ) use ( $attributes ) {
+ return trim( wp_strip_all_tags( (string) ( $attributes[ $key ] ?? '' ) ) );
+	};
+
+	$items = array();
+	foreach ( array( 'email' => 'emailLabel', 'address' => 'addressLabel' ) as $valueKey => $labelKey ) {
+ if ( '' !== $plain( $valueKey ) ) {
+ $items[] = array(
+ 'label' => $plain( $labelKey ),
+ 'value' => $plain( $valueKey ),
+ 'aria'  => 'email' === $valueKey
+ ? ( function_exists( 'pll__' ) ? pll__( 'Copy email:' ) : __( 'Copy email:', 'overchain-blocks' ) )
+ : ( function_exists( 'pll__' ) ? pll__( 'Copy address:' ) : __( 'Copy address:', 'overchain-blocks' ) ),
+ );
+ }
+	}
+
+	// The site's social links, kept in one place: Appearance → Footer (theme).
+	$socials = array();
+	if ( ! empty( $attributes['showSocials'] ) && class_exists( 'Overchain_Footer_Settings' ) ) {
+ foreach ( Overchain_Footer_Settings::get_socials() as $social ) {
+ if ( empty( $social['url'] ) ) {
+ continue;
+ }
+
+ $socials[] = array(
+ 'url'  => $social['url'],
+ 'name' => $social['name'] ?? '',
+ 'icon' => ! empty( $social['icon_id'] ) ? wp_get_attachment_image_url( $social['icon_id'], 'thumbnail' ) : '',
+ );
+ }
+	}
+
+	$socialsLabel = $plain( 'socialsLabel' );
+ ?>
+
+<section class="contacts">
+	<div class="contacts__container">
+ <div class="contacts__wrap section-wrap">
+ <?php /* Fixed design artwork, shipped in the theme. */ ?>
+ <div class="contacts__bg no-select" aria-hidden="true">
+ <img src="<?php echo \htmlentities(esc_url( get_template_directory_uri() . '/assets/img/decor/contacts_bg_1.jpg' )??'', ENT_QUOTES, 'UTF-8', false); ?>" alt="" />
+ </div>
+
+ <div class="contacts__body section-body pbs1<?php echo \htmlentities(overchain_blocks_fade_class( $attributes )??'', ENT_QUOTES, 'UTF-8', false); ?>">
+ <?php if( ! empty( $title ) ): ?>
+ <div class="contacts__heading">
+ <<?php echo \htmlentities($titleTag??'', ENT_QUOTES, 'UTF-8', false); ?> class="contacts__title tl1"><?php echo wp_kses_post( $title ); ?></<?php echo \htmlentities($titleTag??'', ENT_QUOTES, 'UTF-8', false); ?>>
+ </div>
+ <?php endif; ?>
+
+ <?php if( $items || $socials ): ?>
+ <address class="contacts__info">
+ <?php $__currentLoopData = $items; $this->addLoop($__currentLoopData);$this->getFirstLoop();
+ foreach($__currentLoopData as $item): $loop = $this->incrementLoopIndices();  ?>
+ <div class="contacts__item">
+ <?php if( '' !== $item['label'] ): ?>
+ <p class="contacts__label"><?php echo \htmlentities(esc_html( $item['label'] )??'', ENT_QUOTES, 'UTF-8', false); ?></p>
+ <?php endif; ?>
+ <?php /* Click-to-copy: js/main.js reads data-clipboard off .copy-box. */ ?>
+ <div class="copy-box" data-clipboard="<?php echo \htmlentities(esc_attr( $item['value'] )??'', ENT_QUOTES, 'UTF-8', false); ?>">
+ <button type="button" class="copy-btn copy-elem"
+ aria-label="<?php echo \htmlentities(esc_attr( $item['aria'] . ' ' . $item['value'] )??'', ENT_QUOTES, 'UTF-8', false); ?>">
+ <?php echo \htmlentities(esc_html( $item['value'] )??'', ENT_QUOTES, 'UTF-8', false); ?>
+
+ </button>
+ </div>
+ </div>
+ <?php endforeach; $this->popLoop(); $loop = $this->getFirstLoop(); ?>
+
+ <?php if( $socials ): ?>
+ <div class="contacts__item">
+ <?php if( '' !== $socialsLabel ): ?>
+ <p class="contacts__label"><?php echo \htmlentities(esc_html( $socialsLabel )??'', ENT_QUOTES, 'UTF-8', false); ?></p>
+ <?php endif; ?>
+ <ul class="contacts__soc">
+ <?php $__currentLoopData = $socials; $this->addLoop($__currentLoopData);$this->getFirstLoop();
+ foreach($__currentLoopData as $social): $loop = $this->incrementLoopIndices();  ?>
+ <li>
+ <a href="<?php echo \htmlentities(esc_url( $social['url'] )??'', ENT_QUOTES, 'UTF-8', false); ?>" target="_blank" rel="noopener noreferrer">
+ <?php if( $social['icon'] ): ?>
+ <img src="<?php echo \htmlentities(esc_url( $social['icon'] )??'', ENT_QUOTES, 'UTF-8', false); ?>" alt="" />
+ <?php endif; ?>
+ <span><?php echo \htmlentities(esc_html( $social['name'] )??'', ENT_QUOTES, 'UTF-8', false); ?></span>
+ </a>
+ </li>
+ <?php endforeach; $this->popLoop(); $loop = $this->getFirstLoop(); ?>
+ </ul>
+ </div>
+ <?php endif; ?>
+ </address>
+ <?php endif; ?>
+ </div>
+ </div>
+	</div>
+</section>

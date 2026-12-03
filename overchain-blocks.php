@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Overchain Blocks
  * Description: Custom Gutenberg blocks for Overchain sites.
- * Version:     1.2.6
+ * Version:     1.2.7
  * Author:      DmytrivDev
  * Author URI:  https://github.com/DmytrivDev
  * GitHub Plugin URI: DmytrivDev/overchain-blocks
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'OVERCHAIN_BLOCKS_VERSION', '1.2.6' );
+define( 'OVERCHAIN_BLOCKS_VERSION', '1.2.7' );
 define( 'OVERCHAIN_BLOCKS_FILE', __FILE__ );
 define( 'OVERCHAIN_BLOCKS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'OVERCHAIN_BLOCKS_URL', plugin_dir_url( __FILE__ ) );
@@ -192,6 +192,8 @@ function overchain_blocks_register_blocks() {
 		'use-cases',
 		'reasons',
 		'onboarding',
+		// Contacts page (design commit b388aff).
+		'contacts',
 	);
 
 	foreach ( $order as $block_name ) {
@@ -284,10 +286,39 @@ function overchain_blocks_localize_editor() {
 	wp_add_inline_script(
 		'wp-blocks',
 		'window.ovchBlocks = ' . wp_json_encode( array(
-			'url' => OVERCHAIN_BLOCKS_URL,
+			'url'     => OVERCHAIN_BLOCKS_URL,
+			// Contacts previews the site's social links (Appearance → Footer, theme).
+			'socials' => overchain_blocks_editor_socials(),
 		) ) . ';',
 		'before'
 	);
+}
+
+/**
+ * The theme's social links (Appearance → Footer) for the Contacts block's canvas
+ * preview: name, URL and icon URL. Empty without the theme's settings class.
+ *
+ * @return array[]
+ */
+function overchain_blocks_editor_socials(): array {
+	if ( ! class_exists( 'Overchain_Footer_Settings' ) ) {
+		return array();
+	}
+
+	$socials = array();
+	foreach ( Overchain_Footer_Settings::get_socials() as $social ) {
+		if ( empty( $social['url'] ) ) {
+			continue;
+		}
+
+		$socials[] = array(
+			'name' => (string) ( $social['name'] ?? '' ),
+			'url'  => (string) $social['url'],
+			'icon' => ! empty( $social['icon_id'] ) ? (string) wp_get_attachment_image_url( $social['icon_id'], 'thumbnail' ) : '',
+		);
+	}
+
+	return $socials;
 }
 
 function overchain_blocks_load_textdomain() {
@@ -406,8 +437,8 @@ function overchain_blocks_mark_before_white_siblings( array &$blocks ) {
 /**
  * Flag the page's first block, for blocks whose title becomes the page's H1 there.
  *
- * Booking Form is the whole of a page like Contact Us, so its title is the page
- * heading when it opens the page — and an ordinary section title (H2) anywhere else.
+ * Booking Form and Contacts each open a page like Contact Us, so their title is the
+ * page heading there — and an ordinary section title (H2) anywhere else.
  * Same parse → mark → serialize pass as overchain_blocks_mark_before_white(): the
  * internal `overchainFirstBlock` attribute is in no block.json and never reaches
  * saved content. Read it with overchain_blocks_title_tag().
@@ -419,7 +450,7 @@ function overchain_blocks_mark_before_white_siblings( array &$blocks ) {
  * @return string
  */
 function overchain_blocks_mark_first_block( $content ) {
-	$names = array( 'overchain/book' );
+	$names = array( 'overchain/book', 'overchain/contacts' );
 
 	if ( ! is_string( $content ) ) {
 		return $content;
@@ -543,6 +574,8 @@ add_action( 'init', function () {
 		'Hours',
 		'Min',
 		'Sec',
+		'Copy email:',
+		'Copy address:',
 	) as $string ) {
 		pll_register_string( $string, $string, 'Overchain Blocks', false );
 	}

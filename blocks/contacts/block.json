@@ -1,0 +1,53 @@
+{
+  "apiVersion": 3,
+  "name": "overchain/contacts",
+  "title": "Contacts",
+  "category": "overchain",
+  "icon": "email-alt",
+  "description": "Contact page first screen: title, click-to-copy email and address, and the site's social links (Appearance → Footer). The background is the design's fixed artwork.",
+  "textdomain": "overchain-blocks",
+  "supports": {
+    "html": false,
+    "align": false
+  },
+  "example": {
+    "viewportWidth": 1200,
+    "attributes": {}
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "<span style=\"color: #30e4a3\">Connect</span> with <br>an Expert"
+    },
+    "emailLabel": {
+      "type": "string",
+      "default": "Email Our Team"
+    },
+    "email": {
+      "type": "string",
+      "default": "hello@overchain.io"
+    },
+    "addressLabel": {
+      "type": "string",
+      "default": "Visit Our Headquarters"
+    },
+    "address": {
+      "type": "string",
+      "default": "100 University Ave, Toronto, ON M5J 1V6, Canada"
+    },
+    "socialsLabel": {
+      "type": "string",
+      "default": "Join the Community"
+    },
+    "showSocials": {
+      "type": "boolean",
+      "default": true
+    },
+    "disableWhiteFade": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "editorScript": "file:../../build/contacts/index.js",
+  "render": "file:./render.php"
+}
