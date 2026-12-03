@@ -4,7 +4,7 @@
   "title": "Contacts",
   "category": "overchain",
   "icon": "email-alt",
-  "description": "Contact page first screen: title, click-to-copy email and address, and the site's social links (Appearance → Footer). The background is the design's fixed artwork.",
+  "description": "Contact page first screen: title, any number of click-to-copy contacts (label + value: an email, an address, a phone…) added in the sidebar, and the site's social links (Appearance → Footer). The background is the design's fixed artwork.",
   "textdomain": "overchain-blocks",
   "supports": {
     "html": false,
@@ -18,6 +18,9 @@
     "title": {
       "type": "string",
       "default": "<span style=\"color: #30e4a3\">Connect</span> with <br>an Expert"
+    },
+    "items": {
+      "type": "array"
     },
     "emailLabel": {
       "type": "string",

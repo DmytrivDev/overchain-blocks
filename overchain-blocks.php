@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Overchain Blocks
  * Description: Custom Gutenberg blocks for Overchain sites.
- * Version:     1.2.7
+ * Version:     1.2.8
  * Author:      DmytrivDev
  * Author URI:  https://github.com/DmytrivDev
  * GitHub Plugin URI: DmytrivDev/overchain-blocks
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'OVERCHAIN_BLOCKS_VERSION', '1.2.7' );
+define( 'OVERCHAIN_BLOCKS_VERSION', '1.2.8' );
 define( 'OVERCHAIN_BLOCKS_FILE', __FILE__ );
 define( 'OVERCHAIN_BLOCKS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'OVERCHAIN_BLOCKS_URL', plugin_dir_url( __FILE__ ) );
@@ -574,8 +574,7 @@ add_action( 'init', function () {
 		'Hours',
 		'Min',
 		'Sec',
-		'Copy email:',
-		'Copy address:',
+		'Copy:',
 	) as $string ) {
 		pll_register_string( $string, $string, 'Overchain Blocks', false );
 	}

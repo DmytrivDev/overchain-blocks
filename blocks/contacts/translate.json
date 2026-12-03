@@ -4,6 +4,17 @@
     "title": {
       "translate": "rich"
     },
+    "items": {
+      "translate": "repeater",
+      "items": {
+        "label": {
+          "translate": "string"
+        },
+        "value": {
+          "translate": "string"
+        }
+      }
+    },
     "emailLabel": {
       "translate": "string"
     },
