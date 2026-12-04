@@ -1,0 +1,38 @@
+{
+  "name": "overchain/award",
+  "attributes": {
+    "topSpacing": {
+      "translate": "ignore"
+    },
+    "title": {
+      "translate": "rich"
+    },
+    "awardLabel": {
+      "translate": "rich"
+    },
+    "awardName": {
+      "translate": "rich"
+    },
+    "text": {
+      "translate": "rich"
+    },
+    "imageId": {
+      "translate": "ignore"
+    },
+    "imageUrl": {
+      "translate": "ignore"
+    },
+    "logoId": {
+      "translate": "ignore"
+    },
+    "logoUrl": {
+      "translate": "ignore"
+    },
+    "logoAlt": {
+      "translate": "string"
+    },
+    "disableWhiteFade": {
+      "translate": "ignore"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "apiVersion": 3,
+  "name": "overchain/award",
+  "title": "Award",
+  "category": "overchain",
+  "icon": "awards",
+  "description": "Award highlight: title, the award's name in two lines, a short text, and a photo with the award's logo over it. Empty photo and logo use the design's own (Finance Magnates Awards).",
+  "textdomain": "overchain-blocks",
+  "supports": {
+    "html": false,
+    "align": false
+  },
+  "example": {
+    "viewportWidth": 1200,
+    "attributes": {}
+  },
+  "attributes": {
+    "topSpacing": {
+      "type": "string",
+      "default": ""
+    },
+    "title": {
+      "type": "string",
+      "default": "Best Crypto Payments Technology <span style=\"color: #30e4a3\">for Brokers</span>"
+    },
+    "awardLabel": {
+      "type": "string",
+      "default": "We’re Award Winners!"
+    },
+    "awardName": {
+      "type": "string",
+      "default": "Finance Magnates Awards 2026"
+    },
+    "text": {
+      "type": "string",
+      "default": "Overchain brings it together through one operating layer - giving you complete control over how money moves across fiat and stablecoins."
+    },
+    "imageId": {
+      "type": "number",
+      "default": 0
+    },
+    "imageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "logoId": {
+      "type": "number",
+      "default": 0
+    },
+    "logoUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "logoAlt": {
+      "type": "string",
+      "default": "FM Awards"
+    },
+    "disableWhiteFade": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "editorScript": "file:../../build/award/index.js",
+  "render": "file:./render.php"
+}
