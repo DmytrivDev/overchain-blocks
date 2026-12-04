@@ -814,6 +814,30 @@ li:not(ul li) {
 	word-break: break-all;
 }
 
+// ─── Award: empty photo / logo ────────────────────────────
+//
+// award/edit.js shows a dashed box with a picker where no photo or logo is set;
+// the front prints nothing there. The photo box fills the media card the way
+// `.best__img` does.
+
+.award__placeholder {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border: 0.0625rem dashed rgba(255, 255, 255, 0.4);
+	border-radius: inherit;
+
+	&.is-logo {
+		position: static;
+		width: 100%;
+		min-height: 2rem;
+		border-radius: 0.5rem;
+	}
+}
+
 // ─── Tablet ───────────────────────────────────────────────
 
 @media screen and (max-width: 992px) {

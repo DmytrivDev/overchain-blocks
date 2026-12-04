@@ -8,10 +8,9 @@
 	$topSpacing   = ( $attributes['topSpacing'] ?? '' ) ?: 'pbs2';
 	$sectionClass = 'best' . ( 'none' === $topSpacing ? '' : ' ' . $topSpacing );
 
-	// Photo and logo: the editor's picks, else the design's own (shipped in the theme).
-	$assets   = get_template_directory_uri() . '/assets/img/';
-	$imageUrl = ( $attributes['imageUrl'] ?? '' ) ?: $assets . 'content/best_img_1.jpg';
-	$logoUrl  = ( $attributes['logoUrl'] ?? '' ) ?: $assets . 'icons/best_logo_1.svg';
+	// Photo and logo are the editor's picks only; whichever is missing is not printed.
+	$imageUrl = $attributes['imageUrl'] ?? '';
+	$logoUrl  = $attributes['logoUrl'] ?? '';
 	$logoAlt  = $attributes['logoAlt'] ?? '';
 @endphp
 
@@ -47,15 +46,21 @@
 					@endif
 				</div>
 
-				<div class="best__media">
-					<div class="best__img ibg no-select" aria-hidden="true">
-						<img src="{{ esc_url( $imageUrl ) }}" alt="" loading="lazy" decoding="async" />
-					</div>
+				@if ( ! empty( $imageUrl ) || ! empty( $logoUrl ) )
+					<div class="best__media">
+						@if ( ! empty( $imageUrl ) )
+							<div class="best__img ibg no-select" aria-hidden="true">
+								<img src="{{ esc_url( $imageUrl ) }}" alt="" loading="lazy" decoding="async" />
+							</div>
+						@endif
 
-					<div class="best__logo">
-						<img src="{{ esc_url( $logoUrl ) }}" alt="{{ esc_attr( $logoAlt ) }}" loading="lazy" decoding="async" />
+						@if ( ! empty( $logoUrl ) )
+							<div class="best__logo">
+								<img src="{{ esc_url( $logoUrl ) }}" alt="{{ esc_attr( $logoAlt ) }}" loading="lazy" decoding="async" />
+							</div>
+						@endif
 					</div>
-				</div>
+				@endif
 			</div>
 		</div>
 	</div>

@@ -3,16 +3,34 @@ import {
   useBlockProps,
   RichText,
   InspectorControls,
+  MediaUpload,
+  MediaUploadCheck,
 } from "@wordpress/block-editor";
-import { PanelBody, TextControl } from "@wordpress/components";
+import { PanelBody, TextControl, Button } from "@wordpress/components";
 
 import SectionSettingsControls from "../../components/SectionSettingsControls";
 import ImageField from "../../components/ImageField";
 
-const themeUrl = window.ovchBlocks?.themeUrl || "/wp-content/themes/overchain/";
-// The design's own photo and logo, used while none is picked (award.blade.php).
-const DEFAULT_IMAGE = `${themeUrl}assets/img/content/best_img_1.jpg`;
-const DEFAULT_LOGO = `${themeUrl}assets/img/icons/best_logo_1.svg`;
+// Canvas stand-in for an empty photo / logo: a dashed box with its own picker, so
+// the image can be chosen here as well as in the sidebar.
+function MediaSlot({ label, id, onSelect, className }) {
+  return (
+    <MediaUploadCheck>
+      <MediaUpload
+        onSelect={onSelect}
+        allowedTypes={["image"]}
+        value={id}
+        render={({ open }) => (
+          <div className={`award__placeholder ${className || ""}`}>
+            <Button variant="secondary" onClick={open}>
+              {label}
+            </Button>
+          </div>
+        )}
+      />
+    </MediaUploadCheck>
+  );
+}
 
 export default function Edit({ attributes, setAttributes }) {
   const {
@@ -54,11 +72,6 @@ export default function Edit({ attributes, setAttributes }) {
             onSelect={(media) => setAttributes({ imageId: media.id, imageUrl: media.url })}
             onRemove={() => setAttributes({ imageId: 0, imageUrl: "" })}
           />
-          {!imageUrl && (
-            <p style={{ marginTop: -8, color: "#757575" }}>
-              {__("None picked: the design's trophy photo is shown.", "overchain-blocks")}
-            </p>
-          )}
 
           <ImageField
             label={__("Logo (over the photo)", "overchain-blocks")}
@@ -80,11 +93,6 @@ export default function Edit({ attributes, setAttributes }) {
               borderRadius: "4px",
             }}
           />
-          {!logoUrl && (
-            <p style={{ marginTop: -8, color: "#757575" }}>
-              {__("None picked: the design's FM Awards logo is shown.", "overchain-blocks")}
-            </p>
-          )}
 
           <TextControl
             label={__("Logo alt text", "overchain-blocks")}
@@ -104,7 +112,7 @@ export default function Edit({ attributes, setAttributes }) {
                   <RichText
                     tagName="h2"
                     className="tl2"
-                    placeholder={__("Section title", "overchain-blocks")}
+                    placeholder={__("Type the title here…", "overchain-blocks")}
                     value={title}
                     onChange={(value) => setAttributes({ title: value })}
                     allowedFormats={["core/bold", "core/italic", "core/text-color"]}
@@ -114,7 +122,7 @@ export default function Edit({ attributes, setAttributes }) {
                     <p className="best__award">
                       <RichText
                         tagName="span"
-                        placeholder={__("Award label", "overchain-blocks")}
+                        placeholder={__("Award label (e.g. We’re Award Winners!)", "overchain-blocks")}
                         value={awardLabel}
                         onChange={(value) => setAttributes({ awardLabel: value })}
                         allowedFormats={["core/bold", "core/italic"]}
@@ -122,7 +130,7 @@ export default function Edit({ attributes, setAttributes }) {
                       <RichText
                         tagName="span"
                         style={{ color: "#30e4a3" }}
-                        placeholder={__("Award name", "overchain-blocks")}
+                        placeholder={__("Award name (green)", "overchain-blocks")}
                         value={awardName}
                         onChange={(value) => setAttributes({ awardName: value })}
                         allowedFormats={["core/bold", "core/italic"]}
@@ -132,7 +140,7 @@ export default function Edit({ attributes, setAttributes }) {
                     <div className="txt2">
                       <RichText
                         tagName="p"
-                        placeholder={__("Text", "overchain-blocks")}
+                        placeholder={__("Type the description here…", "overchain-blocks")}
                         value={text}
                         onChange={(value) => setAttributes({ text: value })}
                         allowedFormats={["core/bold", "core/italic", "core/link"]}
@@ -142,12 +150,38 @@ export default function Edit({ attributes, setAttributes }) {
                 </div>
 
                 <div className="best__media">
-                  <div className="best__img ibg no-select" aria-hidden="true">
-                    <img src={imageUrl || DEFAULT_IMAGE} alt="" />
-                  </div>
+                  {imageUrl ? (
+                    <div className="best__img ibg no-select" aria-hidden="true">
+                      {/* key: a new pick mounts a fresh <img>, never a stale one. */}
+                      <img key={imageUrl} src={imageUrl} alt="" />
+                    </div>
+                  ) : (
+                    <MediaSlot
+                      label={__("Select photo", "overchain-blocks")}
+                      id={imageId}
+                      onSelect={(media) =>
+                        setAttributes({ imageId: media.id, imageUrl: media.url })
+                      }
+                    />
+                  )}
 
                   <div className="best__logo">
-                    <img src={logoUrl || DEFAULT_LOGO} alt="" />
+                    {logoUrl ? (
+                      <img key={logoUrl} src={logoUrl} alt="" />
+                    ) : (
+                      <MediaSlot
+                        label={__("Select logo", "overchain-blocks")}
+                        id={logoId}
+                        className="is-logo"
+                        onSelect={(media) =>
+                          setAttributes({
+                            logoId: media.id,
+                            logoUrl: media.url,
+                            logoAlt: media.alt || logoAlt,
+                          })
+                        }
+                      />
+                    )}
                   </div>
                 </div>
               </div>
